@@ -15,10 +15,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == '/good':
             sys.exit(0)
+        # REPLACE WITH (fixed code):
         if self.path == '/bad':
             print("==Received /bad callback==")
-            content_len = int(self.headers.get('Content-Length'))
-            body = self.rfile.read(content_len)
+            content_len = self.headers.get('Content-Length')
+            body = self.rfile.read(int(content_len)) if content_len else self.rfile.read()
             print(body.decode('utf-8'))
             sys.exit(1)
         self.send_response(200)
